@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Available Exams
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4"><i class="bi bi-file-earmark-text"></i> Available Exams</h2>
+
+{% if exams %}
+<div class="row g-4">
+    {% for exam in exams %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ exam.title }}</h5>
+                <p class="card-text mb-1">Subject: {{ exam.subject }}</p>
+                <p class="card-text mb-1">Duration: {{ exam.duration }} Minutes</p>
+                <p class="card-text text-muted">Date: {{ exam.exam_date }}</p>
+                <a href="{% url 'start_exam' exam.id %}" class="btn btn-primary w-100">Start Exam</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No exams available right now.</p>
+{% endif %}
+
+{% endblock %}

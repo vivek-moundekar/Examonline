@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Result
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header bg-primary text-white text-center">
+                <h2><i class="bi bi-clipboard-data"></i> Exam Result</h2>
+            </div>
+
+            <div class="card-body p-4">
+
+                <h4>{{ result.exam.title }}</h4>
+                <hr>
+
+                <p>Score: <b>{{ result.score }}</b></p>
+                <p>Percentage: <b>{{ result.percentage|floatformat:1 }}%</b></p>
+
+                <div class="text-center my-4">
+                    {% if result.percentage >= 40 %}
+                    <span class="badge bg-success fs-4 p-3">PASS</span>
+                    {% else %}
+                    <span class="badge bg-danger fs-4 p-3">FAIL</span>
+                    {% endif %}
+                </div>
+
+                <div class="text-center">
+                    <a href="{% url 'available_exams' %}" class="btn btn-outline-primary">Back to Exams</a>
+                    <a href="{% url 'my_results' %}" class="btn btn-outline-secondary">My Results</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Subject
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h3>
+
+<i class="bi bi-plus-circle"></i>
+
+Add New Subject
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="text-end mt-4">
+
+<button class="btn btn-success">
+
+<i class="bi bi-check-circle"></i>
+
+Save Subject
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

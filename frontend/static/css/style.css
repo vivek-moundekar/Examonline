@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+/* ===========================
+   Design Tokens — modern, clean
+=========================== */
+
+:root{
+    --bg: #F5F7FB;
+    --surface: #FFFFFF;
+    --border: #E4E8F1;
+    --ink: #1B2035;
+    --ink-soft: #545B72;
+    --muted: #8A90A6;
+    --primary: #4F46E5;
+    --primary-dark: #4338CA;
+    --primary-soft: #EEF0FF;
+    --accent: #06B6D4;
+    --pass: #16A34A;
+    --caution: #D97706;
+    --danger: #DC2626;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-paper: 0 1px 2px rgba(20,24,42,.04), 0 6px 16px rgba(20,24,42,.06);
+    --shadow-lift: 0 12px 28px rgba(79,70,229,.16);
+
+    /* Override Bootstrap's own primary color so bg-primary / text-primary /
+       btn-outline-primary utility classes used directly in templates match
+       the new palette automatically, with no template edits needed. */
+    --bs-primary: 79,70,229;
+    --bs-primary-rgb: 79,70,229;
+}
+
+.bg-primary{ background-color:var(--primary) !important; }
+.text-primary{ color:var(--primary) !important; }
+.btn-outline-primary{
+    color:var(--primary) !important;
+    border-color:var(--primary) !important;
+}
+.btn-outline-primary:hover{
+    background-color:var(--primary) !important;
+    color:#fff !important;
+}
+
+/* ===========================
+   General
+=========================== */
+
+body{
+    background:var(--bg);
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+}
+
+h1,h2,h3,h4,h5{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    color:var(--ink);
+}
+
+a{
+    text-decoration:none;
+    color:var(--primary);
+}
+
+a:hover{
+    color:var(--primary-dark);
+}
+
+/* ===========================
+Navbar
+=========================== */
+
+.navbar{
+    background:var(--surface) !important;
+    box-shadow:var(--shadow-paper);
+    border-bottom:1px solid var(--border);
+    padding:14px 0;
+}
+
+.navbar-brand{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:22px;
+    font-weight:800;
+    color:var(--ink) !important;
+    letter-spacing:-.01em;
+}
+
+.navbar-brand i{
+    color:var(--primary);
+}
+
+.nav-link{
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink-soft) !important;
+    border-radius:8px;
+    padding:8px 14px !important;
+    transition:.15s;
+}
+
+.nav-link:hover{
+    color:var(--primary) !important;
+    background:var(--primary-soft);
+}
+
+/* ===========================
+Cards
+=========================== */
+
+.card{
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:var(--surface);
+    box-shadow:var(--shadow-paper);
+    transition:.2s ease;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-lift);
+    border-color:#D9D9FA;
+}
+
+.card-header{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    background:var(--surface);
+    color:var(--ink);
+    border-bottom:1px solid var(--border);
+    border-radius:var(--radius) var(--radius) 0 0 !important;
+    padding:16px 22px;
+}
+
+/* ===========================
+Buttons
+=========================== */
+
+.btn{
+    border-radius:var(--radius-sm);
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:9px 20px;
+    border:1.5px solid transparent;
+    transition:.15s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:#fff;
+    border:1.5px solid var(--primary);
+    box-shadow:0 2px 8px rgba(79,70,229,.28);
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+    border-color:var(--primary-dark);
+    box-shadow:0 4px 12px rgba(79,70,229,.36);
+    transform:translateY(-1px);
+}
+
+.btn-success{
+    background:#fff;
+    color:var(--pass);
+    border:1.5px solid var(--pass);
+}
+
+.btn-success:hover{
+    background:var(--pass);
+    color:#fff;
+    transform:translateY(-1px);
+}
+
+.btn-warning{
+    background:#fff;
+    color:var(--caution);
+    border:1.5px solid var(--caution);
+}
+
+.btn-warning:hover{
+    background:var(--caution);
+    color:#fff;
+    transform:translateY(-1px);
+}
+
+.btn-danger{
+    background:#fff;
+    color:var(--danger);
+    border:1.5px solid var(--danger);
+}
+
+.btn-danger:hover{
+    background:var(--danger);
+    color:#fff;
+    transform:translateY(-1px);
+}
+
+/* ===========================
+Forms
+=========================== */
+
+.form-control,
+.form-select{
+    border-radius:var(--radius-sm);
+    padding:10px 14px;
+    border:1.5px solid var(--border);
+    background:var(--surface);
+    font-family:'Inter', sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border:1.5px solid var(--primary);
+    box-shadow:0 0 0 3px var(--primary-soft);
+    outline:none;
+}
+
+label{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+}
+
+/* ===========================
+Tables
+=========================== */
+
+.table{
+    background:var(--surface);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-paper);
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+}
+
+.table th{
+    background:var(--primary-soft);
+    color:var(--primary-dark);
+    font-weight:700;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    border:none;
+}
+
+.table td{
+    vertical-align:middle;
+    border-bottom:1px solid var(--border);
+}
+
+.table tbody tr:hover{
+    background:#FAFAFF;
+}
+
+/* ===========================
+Dashboard Cards
+=========================== */
+
+.dashboard-card{
+    text-align:center;
+    padding:30px 20px;
+    background:var(--surface);
+    position:relative;
+}
+
+.dashboard-card i{
+    font-size:36px;
+    margin-bottom:14px;
+    color:var(--primary);
+}
+
+.dashboard-card h2{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    color:var(--ink);
+    font-size:32px;
+}
+
+.dashboard-card p{
+    color:var(--muted);
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    font-size:11.5px;
+    letter-spacing:.06em;
+}
+
+.dashboard-title{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:28px;
+    color:var(--ink);
+    display:inline-block;
+}
+
+/* ===========================
+Login/Register
+=========================== */
+
+.login-card,
+.register-card{
+    margin-top:80px;
+    border:1px solid var(--border);
+    position:relative;
+}
+
+.register-card{
+    margin-top:50px;
+}
+
+.login-title{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    color:var(--ink);
+}
+
+/* ===========================
+Exam Questions
+=========================== */
+
+.question-box{
+    background:var(--surface);
+    padding:22px 22px 22px 56px;
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    box-shadow:var(--shadow-paper);
+    border-left:4px solid var(--primary);
+    position:relative;
+    font-family:'Inter', sans-serif;
+}
+
+.question-box::before{
+    content:"Q";
+    position:absolute;
+    left:18px;
+    top:20px;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    font-size:18px;
+    color:var(--primary);
+}
+
+/* ===========================
+Footer
+=========================== */
+
+footer{
+    margin-top:80px;
+    background:var(--surface);
+    color:var(--muted);
+    padding:22px 0;
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    text-align:center;
+    border-top:1px solid var(--border);
+}
+
+/* ===========================
+Responsive
+=========================== */
+
+@media(max-width:768px){
+
+.dashboard-title{
+    text-align:center;
+    display:block;
+}
+
+.card{
+    margin-bottom:20px;
+}
+
+}

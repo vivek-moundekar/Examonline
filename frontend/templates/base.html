@@ -1,0 +1,505 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}
+        Mockmate
+        {% endblock %}
+    </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% csrf_token %}
+
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-light">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold" href="/">
+            <i class="bi bi-mortarboard-fill"></i>
+            Mockmate
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                {% if user.is_authenticated %}
+
+                {% if is_teacher %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'teacher_dashboard' %}">
+                        <i class="bi bi-speedometer2"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'subjects' %}">
+                        <i class="bi bi-book"></i>
+                        Subjects
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'question_list' %}">
+                        <i class="bi bi-question-circle"></i>
+                        Questions
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'exam_list' %}">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Exams
+                    </a>
+                </li>
+
+                {% elif is_student %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'student_dashboard' %}">
+                        <i class="bi bi-speedometer2"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'available_exams' %}">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Available Exams
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'my_results' %}">
+                        <i class="bi bi-graph-up"></i>
+                        My Results
+                    </a>
+                </li>
+
+                {% endif %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+                    </a>
+                </li>
+
+                {% else %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/login/">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/register/">Register</a>
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Content -->
+
+<div class="container py-4">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show">
+
+            {{ message }}
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+        </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    © 2026 Mockmate | Developed by Vivek Moundekar
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% if is_student %}
+<!-- Counselling Chat Widget -->
+
+<div id="counsel-launcher" title="Chat with your Study Buddy">
+    <i class="bi bi-chat-heart-fill"></i>
+</div>
+
+<div id="counsel-panel">
+
+    <div id="counsel-header">
+        <span><i class="bi bi-chat-heart-fill"></i> Study Buddy</span>
+        <div>
+            <button id="counsel-clear" title="Clear conversation" type="button">
+                <i class="bi bi-trash"></i>
+            </button>
+            <button id="counsel-close" title="Close" type="button">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="counsel-subtitle">
+        Academic help, career guidance, or just need to talk about exam stress &mdash; I'm here.
+    </div>
+
+    <div id="counsel-messages"></div>
+
+    <div id="counsel-typing" class="d-none">Study Buddy is typing&hellip;</div>
+
+    <form id="counsel-form">
+        <textarea id="counsel-input" rows="1" placeholder="Type a message..." maxlength="2000"></textarea>
+        <button type="submit" id="counsel-send" title="Send">
+            <i class="bi bi-send-fill"></i>
+        </button>
+    </form>
+
+</div>
+
+<style>
+
+#counsel-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #4F46E5;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 1050;
+    transition: transform 0.15s ease;
+}
+
+#counsel-launcher:hover {
+    transform: scale(1.08);
+}
+
+#counsel-panel {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    height: 480px;
+    max-height: calc(100vh - 140px);
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1050;
+}
+
+#counsel-panel.open {
+    display: flex;
+}
+
+#counsel-header {
+    background: #4F46E5;
+    color: #fff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+#counsel-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    opacity: 0.85;
+    margin-left: 8px;
+}
+
+#counsel-header button:hover {
+    opacity: 1;
+}
+
+#counsel-subtitle {
+    font-size: 0.78rem;
+    color: #6c757d;
+    padding: 8px 14px 0 14px;
+}
+
+#counsel-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.counsel-msg {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.counsel-msg.user {
+    align-self: flex-end;
+    background: #4F46E5;
+    color: #fff;
+    border-bottom-right-radius: 3px;
+}
+
+.counsel-msg.assistant {
+    align-self: flex-start;
+    background: #f1f3f5;
+    color: #212529;
+    border-bottom-left-radius: 3px;
+}
+
+.counsel-msg.error {
+    align-self: center;
+    background: #f8d7da;
+    color: #842029;
+    font-size: 0.8rem;
+}
+
+#counsel-typing {
+    font-size: 0.78rem;
+    color: #6c757d;
+    padding: 0 14px 6px 14px;
+}
+
+#counsel-form {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
+
+#counsel-input {
+    flex: 1;
+    resize: none;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    max-height: 90px;
+}
+
+#counsel-send {
+    background: #4F46E5;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 14px;
+}
+
+#counsel-send:disabled {
+    opacity: 0.6;
+}
+
+</style>
+
+<script>
+(function () {
+
+    const launcher = document.getElementById('counsel-launcher');
+    const panel = document.getElementById('counsel-panel');
+    const closeBtn = document.getElementById('counsel-close');
+    const clearBtn = document.getElementById('counsel-clear');
+    const messagesEl = document.getElementById('counsel-messages');
+    const typingEl = document.getElementById('counsel-typing');
+    const form = document.getElementById('counsel-form');
+    const input = document.getElementById('counsel-input');
+    const sendBtn = document.getElementById('counsel-send');
+
+    let historyLoaded = false;
+
+    function getCsrfToken() {
+        const el = document.querySelector('input[name=csrfmiddlewaretoken]');
+        return el ? el.value : '';
+    }
+
+    function addMessage(role, text) {
+        const div = document.createElement('div');
+        div.className = 'counsel-msg ' + role;
+        div.textContent = text;
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function loadHistory() {
+        if (historyLoaded) return;
+        historyLoaded = true;
+
+        fetch('{% url "counselling_history" %}', { credentials: 'same-origin' })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                if (data.messages && data.messages.length) {
+                    data.messages.forEach(function (m) {
+                        addMessage(m.role, m.message);
+                    });
+                } else {
+                    addMessage('assistant', "Hi! I'm your Study Buddy. Ask me about your studies, exam prep, choosing subjects, or just tell me how you're doing.");
+                }
+            })
+            .catch(function () {
+                addMessage('assistant', "Hi! I'm your Study Buddy. Ask me anything about your studies, exams, or how you're feeling.");
+            });
+    }
+
+    launcher.addEventListener('click', function () {
+        panel.classList.add('open');
+        loadHistory();
+        input.focus();
+    });
+
+    closeBtn.addEventListener('click', function () {
+        panel.classList.remove('open');
+    });
+
+    clearBtn.addEventListener('click', function () {
+        if (!confirm('Clear this conversation? This cannot be undone.')) return;
+
+        fetch('{% url "counselling_clear" %}', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'X-CSRFToken': getCsrfToken(),
+                'Content-Type': 'application/json'
+            }
+        }).then(function () {
+            messagesEl.innerHTML = '';
+            historyLoaded = false;
+            loadHistory();
+        });
+    });
+
+    input.addEventListener('input', function () {
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 90) + 'px';
+    });
+
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            form.requestSubmit();
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage('user', text);
+        input.value = '';
+        input.style.height = 'auto';
+        sendBtn.disabled = true;
+        typingEl.classList.remove('d-none');
+
+        fetch('{% url "counselling_send" %}', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'X-CSRFToken': getCsrfToken(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: text })
+        })
+            .then(function (res) {
+                return res.json().then(function (data) {
+                    return { ok: res.ok, data: data };
+                });
+            })
+            .then(function (result) {
+                typingEl.classList.add('d-none');
+                sendBtn.disabled = false;
+
+                if (result.ok) {
+                    addMessage('assistant', result.data.reply);
+                } else {
+                    addMessage('error', result.data.error || 'Something went wrong. Please try again.');
+                }
+            })
+            .catch(function () {
+                typingEl.classList.add('d-none');
+                sendBtn.disabled = false;
+                addMessage('error', 'Could not reach the server. Please check your connection and try again.');
+            });
+    });
+
+})();
+</script>
+{% endif %}
+
+{% block scripts %}
+
+{% endblock %}
+
+</body>
+
+</html>
